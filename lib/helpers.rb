@@ -34,7 +34,7 @@ end
 
 # create a regexp to match the table headers
 def header_regexp
-  col_patterns = @headers.map { |header| "(#{header}\\s*)" }
+  col_patterns = @headers.map { |header| "(#{header}.*)" }
   header_pattern = ['^', *col_patterns].join
   p header_pattern if @debug
   Regexp.new header_pattern
